@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>住み替え提案業務 | ENDO不動産事務所</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* ===== ヘッダー ===== */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            color: #ffffff;
+            margin-bottom: 16px;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            color: #f3f4f6;
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        /* ===== イントロ ===== */
+        .intro-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 36px 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            border-left: 6px solid #3498db;
+            animation: fadeInUp 0.8s ease-out;
+            animation-fill-mode: both;
+            animation-delay: 0.05s;
+        }
+
+        .intro-panel p {
+            color: #34495e;
+            font-size: 17px;
+            line-height: 1.9;
+        }
+
+        /* ===== セクション見出し ===== */
+        .section-title {
+            font-size: 28px;
+            color: #ffffff;
+            font-weight: 700;
+            margin-bottom: 30px;
+            margin-top: 10px;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        /* ===== カードグリッド ===== */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .option-category {
+            border-radius: 20px;
+            padding: 32px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+            animation-fill-mode: both;
+            border-left: 6px solid #3498db;
+        }
+
+        .option-category:nth-child(1) { animation-delay: 0.1s; border-left-color: #3498db; }
+        .option-category:nth-child(2) { animation-delay: 0.2s; border-left-color: #2980b9; }
+        .option-category:nth-child(3) { animation-delay: 0.3s; border-left-color: #3498db; }
+        .option-category:nth-child(4) { animation-delay: 0.4s; border-left-color: #e74c3c; }
+
+        .option-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+
+        .option-category h2 {
+            font-size: 22px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+        }
+
+        .icon {
+            font-size: 26px;
+        }
+
+        /* ===== コンセプトバッジ ===== */
+        .concept-badge {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left: 4px solid #3498db;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+
+        /* ===== 詳細カード内セクション ===== */
+        .detail-section {
+            margin-bottom: 16px;
+        }
+
+        .detail-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            padding-bottom: 4px;
+            border-bottom: 2px solid #e3f2fd;
+        }
+
+        /* ===== カード（内側） ===== */
+        .card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.2);
+            border-color: #3498db;
+        }
+
+        .card:last-child {
+            margin-bottom: 0;
+        }
+
+        .card.selected {
+            border-color: #3498db;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .card-number {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 900;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.4);
+        }
+
+        .card-content {
+            flex: 1;
+        }
+
+        .card-title {
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        /* ===== メリット・検討リスト ===== */
+        .merit-list,
+        .consideration-list {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 8px;
+        }
+
+        .merit-list li {
+            font-size: 13px;
+            color: #555;
+            padding: 4px 0 4px 22px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .merit-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: 700;
+        }
+
+        .consideration-list li {
+            font-size: 13px;
+            color: #555;
+            padding: 4px 0 4px 18px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .consideration-list li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #3498db;
+            font-weight: 700;
+        }
+
+        /* ===== まとめ・サポートボックス ===== */
+        .features {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            border-left: 6px solid #3498db;
+            animation: fadeInUp 0.8s ease-out;
+            animation-delay: 0.5s;
+            animation-fill-mode: both;
+        }
+
+        .features h2 {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 32px;
+            font-weight: 700;
+            text-align: center;
+            padding-bottom: 16px;
+            border-bottom: 3px solid #3498db;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #e8f4f8 0%, #d4e9f7 100%);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 2px solid #3498db;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+            border-color: #2980b9;
+        }
+
+        .feature-card h3 {
+            color: #2c3e50;
+            margin-bottom: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-card h3 .icon {
+            font-size: 26px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: #34495e;
+            line-height: 1.7;
+        }
+
+        /* ===== サポートボックス ===== */
+        .support-box {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            border-radius: 16px;
+            padding: 32px;
+            margin-top: 24px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .support-box h3 {
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .support-box p {
+            color: #f3f4f6;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* ===== フッター ===== */
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 14px;
+            color: #f3f4f6;
+            animation: fadeIn 1s ease-out;
+            animation-delay: 0.9s;
+            animation-fill-mode: both;
+        }
+
+        .footer p {
+            margin: 8px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        /* ===== アニメーション ===== */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+
+        /* ===== レスポンシブ ===== */
+        @media (max-width: 768px) {
+            body { padding: 20px 10px; }
+            .grid { grid-template-columns: 1fr; gap: 20px; }
+            .header h1 { font-size: 32px; }
+            .header p { font-size: 16px; }
+            .option-category { padding: 24px; }
+            .features { padding: 28px; }
+            .features-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 { font-size: 24px; }
+            .option-category h2 { font-size: 18px; }
+            .features h2 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ヘッダー -->
+        <div class="header">
+            <h1>住み替え提案業務</h1>
+            <p>最適な住まいのかたちを一緒に考えます</p>
+        </div>
+
+        <!-- イントロ -->
+        <div class="intro-panel">
+            <p>「住み替え」と一言で言っても、その意味や形は人それぞれです。特に高齢者の住み替えとなると、選択肢は実に多様です。利便性・家族との距離・自然環境・医療サポートなど、大切にしたい価値観によって最適な選択肢は異なります。ここでは代表的な住み替えの選択肢を詳しくご紹介します。</p>
+        </div>
+
+        <div class="section-title">
+            <span class="icon">🏠</span>住み替えの選択肢
+        </div>
+
+        <!-- 4つの選択肢カード -->
+        <div class="grid">
+
+            <!-- 選択肢1：駅近マンション -->
+            <div class="option-category">
+                <h2><span class="icon">🚉</span>駅近マンションへ移る</h2>
+
+                <div class="concept-badge">💡 生活の利便性を重視した選択</div>
+
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">対象</div>
+                        <div class="card-content">
+                            <div class="card-title">こんな方におすすめ</div>
+                            <div class="card-desc">買い物・通院・公共交通機関の利用を便利にしたい方。車の運転に不安を感じ始めた方。バリアフリーの住環境を希望される方。</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">✓</div>
+                        <div class="card-content">
+                            <div class="card-title">メリット</div>
+                            <div class="card-desc">
+                                <ul class="merit-list">
+                                    <li>駅・スーパー・病院が徒歩圏内</li>
+                                    <li>エレベーター付きでバリアフリー対応</li>
+                                    <li>セキュリティ面での安心感</li>
+                                    <li>庭の手入れや戸建て管理の負担が軽減</li>
+                                    <li>マンション内でのコミュニティ形成</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">▸</div>
+                        <div class="card-content">
+                            <div class="card-title">検討すべきポイント</div>
+                            <div class="card-desc">
+                                <ul class="consideration-list">
+                                    <li>管理費・修繕積立金などの月々の費用</li>
+                                    <li>部屋の広さが戸建てより狭くなる可能性</li>
+                                    <li>ペット飼育制限がある場合も</li>
+                                    <li>現在の住まいの売却タイミングと価格</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 選択肢2：二世帯住宅 -->
+            <div class="option-category">
+                <h2><span class="icon">👨‍👩‍👧‍👦</span>二世帯住宅に建て替える</h2>
+
+                <div class="concept-badge">💡 家族との距離感や介護のしやすさを考慮</div>
+
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">対象</div>
+                        <div class="card-content">
+                            <div class="card-title">こんな方におすすめ</div>
+                            <div class="card-desc">家族との絆を大切にしたい方。将来的な介護への備えを考えている方。お孫さんとの暮らしを楽しみたい方。</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">✓</div>
+                        <div class="card-content">
+                            <div class="card-title">メリット</div>
+                            <div class="card-desc">
+                                <ul class="merit-list">
+                                    <li>家族が近くにいる安心感</li>
+                                    <li>緊急時の対応がスムーズ</li>
+                                    <li>日々の見守り・介護がしやすい</li>
+                                    <li>孫の成長を近くで見守れる</li>
+                                    <li>生活費・光熱費の一部を分担できる</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">▸</div>
+                        <div class="card-content">
+                            <div class="card-title">検討すべきポイント</div>
+                            <div class="card-desc">
+                                <ul class="consideration-list">
+                                    <li>プライバシーの確保（完全分離型か共有型か）</li>
+                                    <li>建て替え費用の負担割合</li>
+                                    <li>生活リズムや価値観の違いへの配慮</li>
+                                    <li>将来的な相続・財産分与の問題</li>
+                                    <li>建て替え期間中の仮住まい</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 選択肢3：郊外移住 -->
+            <div class="option-category">
+                <h2><span class="icon">🌿</span>郊外の自然豊かな場所へ移住</h2>
+
+                <div class="concept-badge">💡 健康や趣味を大切にしたライフスタイル</div>
+
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">対象</div>
+                        <div class="card-content">
+                            <div class="card-title">こんな方におすすめ</div>
+                            <div class="card-desc">自然に囲まれた環境で暮らしたい方。趣味の園芸や畑仕事を楽しみたい方。静かな環境でゆったり過ごしたい方。</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">✓</div>
+                        <div class="card-content">
+                            <div class="card-title">メリット</div>
+                            <div class="card-desc">
+                                <ul class="merit-list">
+                                    <li>豊かな自然環境で心身ともにリフレッシュ</li>
+                                    <li>都心より広い土地・住宅を手頃な価格で確保</li>
+                                    <li>家庭菜園・ガーデニングなどの趣味が楽しめる</li>
+                                    <li>騒音や大気汚染が少ない</li>
+                                    <li>地域コミュニティとの温かい交流</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">▸</div>
+                        <div class="card-content">
+                            <div class="card-title">検討すべきポイント</div>
+                            <div class="card-desc">
+                                <ul class="consideration-list">
+                                    <li>医療機関へのアクセス（車が必要な場合も）</li>
+                                    <li>日々の買い物の利便性</li>
+                                    <li>公共交通機関の本数と利用しやすさ</li>
+                                    <li>冬季の雪かきなど自然環境特有の負担</li>
+                                    <li>家族・友人との距離が遠くなる</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 選択肢4：サービス付き高齢者住宅 -->
+            <div class="option-category">
+                <h2><span class="icon">🏥</span>サービス付き高齢者向け住宅へ<span style="display:inline-block;background:linear-gradient(135deg,#e74c3c,#c0392b);color:white;padding:3px 10px;border-radius:10px;font-size:12px;font-weight:700;margin-left:8px;vertical-align:middle;">要検討</span></h2>
+
+                <div class="concept-badge">💡 医療・介護の安心感を重視</div>
+
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">対象</div>
+                        <div class="card-content">
+                            <div class="card-title">こんな方におすすめ</div>
+                            <div class="card-desc">将来の健康不安に備えたい方。日々の生活サポートを受けながら自立した暮らしを続けたい方。同世代との交流を楽しみたい方。</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">✓</div>
+                        <div class="card-content">
+                            <div class="card-title">メリット</div>
+                            <div class="card-desc">
+                                <ul class="merit-list">
+                                    <li>24時間体制スタッフ常駐で安心</li>
+                                    <li>緊急時の対応が迅速</li>
+                                    <li>食事・生活支援サービスの提供</li>
+                                    <li>医療機関との連携体制</li>
+                                    <li>同世代との交流やイベント</li>
+                                    <li>家事負担の軽減（掃除・洗濯など）</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">▸</div>
+                        <div class="card-content">
+                            <div class="card-title">検討すべきポイント</div>
+                            <div class="card-desc">
+                                <ul class="consideration-list">
+                                    <li>入居一時金や月額費用の負担</li>
+                                    <li>サービス内容と費用のバランス</li>
+                                    <li>施設の立地（家族が訪問しやすいか）</li>
+                                    <li>共同生活への適応</li>
+                                    <li>介護度が上がった際の対応可否</li>
+                                    <li>施設の雰囲気・運営方針が合うか</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- まとめ・特徴パネル -->
+        <div class="features">
+            <h2>住み替えを考えるポイント</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3><span class="icon">💰</span>資金計画</h3>
+                    <p>現在の住まいの売却価格の見通し、購入・入居費用、ランニングコストを総合的に試算します。老後の資産計画と合わせてシミュレーションが重要です。</p>
+                </div>
+                <div class="feature-card">
+                    <h3><span class="icon">🚑</span>医療・福祉アクセス</h3>
+                    <p>加齢とともに通院頻度が増える傾向があります。かかりつけ医・救急病院への距離や、介護サービスの利用しやすさも大切な判断基準です。</p>
+                </div>
+                <div class="feature-card">
+                    <h3><span class="icon">👪</span>家族との関係</h3>
+                    <p>子ども世帯との距離感や同居の形態は、日常のサポート体制に直結します。各自のライフスタイルや将来のビジョンを家族でよく話し合いましょう。</p>
+                </div>
+                <div class="feature-card">
+                    <h3><span class="icon">📋</span>法的・税務面</h3>
+                    <p>売却益への課税、各種控除制度、相続税への影響など、住み替えには法的・税務的な検討事項が多数あります。専門家への相談をおすすめします。</p>
+                </div>
+            </div>
+
+            <!-- サポートボックス -->
+            <div class="support-box">
+                <h3><span class="icon">🏠</span>当事務所のサポート</h3>
+                <p>当事務所は一人ひとりの状況や希望に寄り添い、最適な住み替えのかたちを一緒に考えていきます。不動産の売却・資金計画・法令面のアドバイスなど、住み替えに関するあらゆる疑問や不安にお応えします。まずはお気軽にご相談ください。</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 ＥＮＤＯ不動産事務所 All Rights Reserved.</p>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleCard(element) {
+            const allCards = document.querySelectorAll('.card');
+            allCards.forEach(card => {
+                if (card !== element) {
+                    card.classList.remove('selected');
+                }
+            });
+            element.classList.toggle('selected');
+        }
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
